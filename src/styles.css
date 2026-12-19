@@ -1,0 +1,130 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * Design system: "road paint".
+ *
+ * The palette and shapes come from the thing being controlled, not from a UI
+ * kit: pale concrete ground, off-white thermoplastic paint for panels, an
+ * asphalt plate for the one diagram that matters (the split diagram), and the
+ * three signal colours used ONLY for signal state. Panels are flat and ruled,
+ * with small radii; there are no drop shadows.
+ *
+ * Type: Overpass, an open-source face descended from the Highway Gothic road
+ * signage alphabet. One family, three weights.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-asphalt: var(--asphalt);
+  --color-paint: var(--paint);
+  --color-signal-green: var(--signal-green);
+  --color-signal-yellow: var(--signal-yellow);
+  --color-signal-red: var(--signal-red);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: "Overpass", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: #e7e8e3; /* concrete */
+  --foreground: #1c2226; /* asphalt ink */
+  --card: #f8f8f4; /* thermoplastic paint */
+  --card-foreground: #1c2226;
+  --popover: #f8f8f4;
+  --popover-foreground: #1c2226;
+  --primary: #0b6b4d; /* sign green */
+  --primary-foreground: #f8f8f4;
+  --secondary: #dfe0da;
+  --secondary-foreground: #1c2226;
+  --muted: #dfe0da;
+  --muted-foreground: #565e64;
+  --accent: #dfe0da;
+  --accent-foreground: #1c2226;
+  --destructive: #b42318;
+  --destructive-foreground: #f8f8f4;
+  --border: #c3c6bd;
+  --input: #aeb2a8;
+  --ring: #0b6b4d;
+  --asphalt: #22282c;
+  --paint: #f3f3ee;
+  --signal-green: #1f9d63;
+  --signal-yellow: #e9ad00;
+  --signal-red: #d63a2d;
+  /* "good"/"bad" are text colours on paint; both pass 4.5:1 and are always
+     paired with a word, never colour alone. */
+  --good: #0b6b4d;
+  --bad: #a8261b;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* A flat ruled panel. Deliberately not a shadowed card. */
+@utility panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@utility signal-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
